@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Home - VideoHub{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">Welcome to VideoHub</h2>
+<div class="row">
+  {% for video in videos %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <video class="card-img-top" controls preload="metadata">
+          <source src="{{ video.url }}" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">{{ video.title }}</h5>
+          <p class="card-text text-muted small">{{ video.genre }} | Rated {{ video.age_rating }}</p>
+        </div>
+        <div class="card-footer text-end">
+          <a href="{{ url_for('watch', video_id=video.id) }}" class="btn btn-outline-primary btn-sm">Watch</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

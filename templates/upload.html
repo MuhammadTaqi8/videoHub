@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-3">📤 Upload New Video</h2>
+<form method="POST" action="{{ url_for('upload_video') }}" enctype="multipart/form-data">
+  <div class="mb-3">
+    <input type="text" name="title" class="form-control" placeholder="Title" required>
+  </div>
+  <div class="mb-3">
+    <input type="text" name="publisher" class="form-control" placeholder="Publisher" required>
+  </div>
+  <!-- <div class="mb-3">
+    <input type="text" name="producer" class="form-control" placeholder="Producer (optional)">
+  </div> -->
+  <div class="mb-3">
+    <input type="text" name="genre" class="form-control" placeholder="Genre (optional)">
+  </div>
+  <div class="mb-3">
+    <select name="age_rating" class="form-select" required>
+      <option value="">Age Rating</option>
+      <option value="G">G</option>
+      <option value="PG">PG</option>
+      <option value="PG-13">PG-13</option>
+      <option value="R">R</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <input type="file" name="file" class="form-control">
+    <small class="text-muted">or paste a video URL below</small>
+  </div>
+  <div class="mb-3">
+    <input type="url" name="url" class="form-control" placeholder="External video URL">
+  </div>
+  <button class="btn btn-primary">Upload</button>
+</form>
+
+<hr class="my-5"/>
+
+<h4>Your Uploaded Videos</h4>
+<div class="row">
+  {% for video in videos %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100 shadow-sm">
+      <video class="card-img-top" controls preload="metadata">
+        <source src="{{ video.url }}" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <h6 class="card-title">{{ video.title }}</h6>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,678 @@
+@prefix : <http://example.org/health-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+################################################################################
+# Ontology header
+################################################################################
+<http://example.org/health-ontology> rdf:type owl:Ontology ;
+    rdfs:label "Community Health Ontology" ;
+    rdfs:comment "An expanded open-access ontology capturing diseases, symptoms, organs, treatments, tests, comorbidities, and complications for primary-care decision support. Sources include WHO ICD-11, SNOMED CT, Mayo Clinic, and peer-reviewed literature."@en ;
+    dc:creator "Community Health Informatics Group" ;
+    dc:date "2025-08-05"^^xsd:date .
+
+################################################################################
+# Core classes
+################################################################################
+:Patient rdf:type owl:Class ;
+    rdfs:label "Patient" ;
+    rdfs:comment "An individual receiving healthcare services." .
+:Disease rdf:type owl:Class ;
+    rdfs:label "Disease" ;
+    rdfs:comment "A pathological condition of a body part, an organ, or a system resulting from various causes." .
+:Symptom rdf:type owl:Class ;
+    rdfs:label "Symptom" ;
+    rdfs:comment "A physical or mental feature indicating a condition of disease." .
+:Organ rdf:type owl:Class ;
+    rdfs:label "Organ" ;
+    rdfs:comment "A part of the body with a specific function." .
+:Treatment rdf:type owl:Class ;
+    rdfs:label "Treatment" ;
+    rdfs:comment "A medical intervention to manage or cure a disease." .
+:Medication rdf:type owl:Class ;
+    rdfs:subClassOf :Treatment ;
+    rdfs:label "Medication" ;
+    rdfs:comment "A pharmacological substance used in treatment." .
+:NonPharmacologicTherapy rdf:type owl:Class ;
+    rdfs:subClassOf :Treatment ;
+    rdfs:label "Non-Pharmacologic Therapy" ;
+    rdfs:comment "Non-drug-based interventions, e.g., physical therapy or lifestyle changes." .
+:SeverityLevel rdf:type owl:Class ;
+    rdfs:label "Severity Level" ;
+    rdfs:comment "A classification of the intensity or impact of a symptom or disease." .
+:DiagnosticTest rdf:type owl:Class ;
+    rdfs:label "Diagnostic Test" ;
+    rdfs:comment "A procedure to confirm or determine the presence of a disease." .
+:LaboratoryTest rdf:type owl:Class ;
+    rdfs:subClassOf :DiagnosticTest ;
+    rdfs:label "Laboratory Test" ;
+    rdfs:comment "A diagnostic test performed on body samples, e.g., blood or urine." .
+:ImagingTest rdf:type owl:Class ;
+    rdfs:subClassOf :DiagnosticTest ;
+    rdfs:label "Imaging Test" ;
+    rdfs:comment "A diagnostic test using imaging techniques, e.g., X-ray or MRI." .
+:RiskFactor rdf:type owl:Class ;
+    rdfs:label "Risk Factor" ;
+    rdfs:comment "A condition or behavior increasing the likelihood of a disease." .
+:LifestyleFactor rdf:type owl:Class ;
+    rdfs:subClassOf :RiskFactor ;
+    rdfs:label "Lifestyle Factor" ;
+    rdfs:comment "A modifiable behavior or habit impacting health, e.g., smoking." .
+:HealthcareProvider rdf:type owl:Class ;
+    rdfs:label "Healthcare Provider" ;
+    rdfs:comment "A professional providing medical care, e.g., doctor or nurse." .
+:Comorbidity rdf:type owl:Class ;
+    rdfs:label "Comorbidity" ;
+    rdfs:comment "A co-occurring disease influencing the primary condition." .
+:Complication rdf:type owl:Class ;
+    rdfs:label "Complication" ;
+    rdfs:comment "A secondary condition arising as a result of a primary disease." .
+:InfectiousDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Infectious Disease" ;
+    rdfs:comment "Diseases caused by pathogenic microorganisms." .
+:ChronicDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Chronic Disease" ;
+    rdfs:comment "Long-term conditions requiring ongoing management." .
+:AcuteDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Acute Disease" ;
+    rdfs:comment "Short-term conditions with rapid onset." .
+:RespiratoryDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Respiratory Disease" ;
+    rdfs:comment "Conditions affecting the respiratory system." .
+:MetabolicDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Metabolic Disease" ;
+    rdfs:comment "Conditions disrupting normal metabolism." .
+:CardiovascularDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Cardiovascular Disease" ;
+    rdfs:comment "Conditions affecting the heart and blood vessels." .
+:InflammatoryDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Inflammatory Disease" ;
+    rdfs:comment "Conditions characterized by inflammation." .
+:NeurologicalDisease rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Neurological Disease" ;
+    rdfs:comment "Conditions affecting the nervous system." .
+:BacterialInfection rdf:type owl:Class ;
+    rdfs:subClassOf :InfectiousDisease ;
+    rdfs:label "Bacterial Infection" ;
+    rdfs:comment "Infections caused by bacteria." .
+:ViralInfection rdf:type owl:Class ;
+    rdfs:subClassOf :InfectiousDisease ;
+    rdfs:label "Viral Infection" ;
+    rdfs:comment "Infections caused by viruses." .
+:PregnancyRelatedConditions rdf:type owl:Class ;
+    rdfs:subClassOf :Disease ;
+    rdfs:label "Pregnancy-Related Conditions" ;
+    rdfs:comment "Conditions related to pregnancy, e.g., gestational hypertension or preeclampsia." .
+:PainSymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Pain Symptom" ;
+    rdfs:comment "Symptoms characterized by physical pain." .
+:FeverSymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Fever Symptom" ;
+    rdfs:comment "Symptoms involving elevated body temperature." .
+:RespiratorySymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Respiratory Symptom" ;
+    rdfs:comment "Symptoms affecting the respiratory system." .
+:GastrointestinalSymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Gastrointestinal Symptom" ;
+    rdfs:comment "Symptoms affecting the digestive system." .
+:NeurologicalSymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Neurological Symptom" ;
+    rdfs:comment "Symptoms affecting the nervous system." .
+:CardiovascularSymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Cardiovascular Symptom" ;
+    rdfs:comment "Symptoms affecting the cardiovascular system." .
+:SkinSymptom rdf:type owl:Class ;
+    rdfs:subClassOf :Symptom ;
+    rdfs:label "Skin Symptom" ;
+    rdfs:comment "Symptoms affecting the skin." .
+
+################################################################################
+# Object properties
+################################################################################
+:isSymptomOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Symptom ;
+    rdfs:range :Disease ;
+    rdfs:label "is symptom of" ;
+    rdfs:comment "Links a symptom to the disease it indicates." .
+:affectsOrgan rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Organ ;
+    rdfs:label "affects organ" ;
+    rdfs:comment "Links a disease to the organ it impacts." .
+:hasTreatment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Treatment ;
+    rdfs:label "has treatment" ;
+    rdfs:comment "Links a disease to its recommended treatments." .
+:contraindicatedFor rdf:type owl:ObjectProperty ;
+    rdfs:domain :Treatment ;
+    rdfs:range :Disease ;
+    rdfs:label "contraindicated for" ;
+    rdfs:comment "Indicates diseases for which a treatment is not suitable." .
+:hasSeverity rdf:type owl:ObjectProperty ;
+    rdfs:domain :Symptom , :Disease ;
+    rdfs:range :SeverityLevel ;
+    rdfs:label "has severity" ;
+    rdfs:comment "Assigns a severity level to a symptom or disease." .
+:requiresTest rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :DiagnosticTest ;
+    rdfs:label "requires test" ;
+    rdfs:comment "Links a disease to diagnostic tests needed for confirmation." .
+:indicatesDisease rdf:type owl:ObjectProperty ;
+    rdfs:domain :DiagnosticTest ;
+    rdfs:range :Disease ;
+    rdfs:label "indicates disease" ;
+    rdfs:comment "Links a diagnostic test to the disease it can diagnose." .
+:hasRiskFactor rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :RiskFactor ;
+    rdfs:label "has risk factor" ;
+    rdfs:comment "Links a disease to factors increasing its likelihood." .
+:hasLifestyleFactor rdf:type owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :LifestyleFactor ;
+    rdfs:label "has lifestyle factor" ;
+    rdfs:comment "Links a patient to lifestyle factors impacting health." .
+:prescribes rdf:type owl:ObjectProperty ;
+    rdfs:domain :HealthcareProvider ;
+    rdfs:range :Treatment ;
+    rdfs:label "prescribes" ;
+    rdfs:comment "Links a healthcare provider to treatments they prescribe." .
+:administersTreatment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Patient , :HealthcareProvider ;
+    rdfs:range :Treatment ;
+    rdfs:label "administers treatment" ;
+    rdfs:comment "Links a patient or provider to treatments they receive or administer." .
+:hasComorbidity rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Comorbidity ;
+    rdfs:label "has comorbidity" ;
+    rdfs:comment "Links a disease to co-occurring conditions." .
+:hasComplication rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Complication ;
+    rdfs:label "has complication" ;
+    rdfs:comment "Links a disease to secondary conditions it may cause." .
+:causesSymptom rdf:type owl:ObjectProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Symptom ;
+    rdfs:label "causes symptom" ;
+    rdfs:comment "Links a disease to symptoms it causes (inverse of isSymptomOf)." .
+
+################################################################################
+# Individuals
+################################################################################
+:Mild rdf:type :SeverityLevel ;
+    rdfs:label "Mild" ;
+    rdfs:comment "Low severity, minimal impact on daily function." .
+:Moderate rdf:type :SeverityLevel ;
+    rdfs:label "Moderate" ;
+    rdfs:comment "Moderate severity, noticeable impact on daily function." .
+:Severe rdf:type :SeverityLevel ;
+    rdfs:label "Severe" ;
+    rdfs:comment "High severity, significant impact requiring medical attention." .
+:Critical rdf:type :SeverityLevel ;
+    rdfs:label "Critical" ;
+    rdfs:comment "Life-threatening severity requiring immediate intervention." .
+
+:Lung rdf:type :Organ ;
+    rdfs:label "Lung" .
+:Heart rdf:type :Organ ;
+    rdfs:label "Heart" .
+:Pancreas rdf:type :Organ ;
+    rdfs:label "Pancreas" .
+:Stomach rdf:type :Organ ;
+    rdfs:label "Stomach" .
+:Joint rdf:type :Organ ;
+    rdfs:label "Joint" .
+:Brain rdf:type :Organ ;
+    rdfs:label "Brain" .
+:Skin rdf:type :Organ ;
+    rdfs:label "Skin" .
+:Kidney rdf:type :Organ ;
+    rdfs:label "Kidney" .
+:Liver rdf:type :Organ ;
+    rdfs:label "Liver" .
+:BloodVessel rdf:type :Organ ;
+    rdfs:label "Blood Vessel" .
+:Thyroid rdf:type :Organ ;
+    rdfs:label "Thyroid" .
+:Eye rdf:type :Organ ;
+    rdfs:label "Eye" .
+
+:Smoking rdf:type :RiskFactor , :LifestyleFactor ;
+    rdfs:label "Smoking" ;
+    rdfs:comment "Tobacco use, a risk factor for multiple diseases." .
+:Obesity rdf:type :RiskFactor ;
+    rdfs:label "Obesity" ;
+    rdfs:comment "Excess body weight increasing disease risk." .
+:AgeOver65 rdf:type :RiskFactor ;
+    rdfs:label "Age Over 65" ;
+    rdfs:comment "Advanced age as a risk factor." .
+:SedentaryLifestyle rdf:type :LifestyleFactor ;
+    rdfs:label "Sedentary Lifestyle" ;
+    rdfs:comment "Lack of physical activity." .
+:HighCholesterol rdf:type :RiskFactor ;
+    rdfs:label "High Cholesterol" ;
+    rdfs:comment "Elevated blood cholesterol levels." .
+:AlcoholConsumption rdf:type :RiskFactor , :LifestyleFactor ;
+    rdfs:label "Alcohol Consumption" ;
+    rdfs:comment "Excessive alcohol intake as a risk factor." .
+
+:DrSmith rdf:type :HealthcareProvider ;
+    rdfs:label "Dr. Smith" ;
+    rdfs:comment "A general practitioner." .
+:NurseJones rdf:type :HealthcareProvider ;
+    rdfs:label "Nurse Jones" ;
+    rdfs:comment "A registered nurse." .
+:DrBrown rdf:type :HealthcareProvider ;
+    rdfs:label "Dr. Brown" ;
+    rdfs:comment "A cardiologist." .
+
+:PCRTest rdf:type :LaboratoryTest ;
+    rdfs:label "PCR Test" ;
+    dc:source "WHO. Laboratory testing for coronavirus disease (COVID-19) interim guidance, 2020." .
+:ChestXray rdf:type :ImagingTest ;
+    rdfs:label "Chest X-ray" .
+:HbA1cTest rdf:type :LaboratoryTest ;
+    rdfs:label "HbA1c Test" ;
+    dc:source "American Diabetes Association. Standards of Medical Care in Diabetes 2025." .
+:BloodPressureMeasurement rdf:type :DiagnosticTest ;
+    rdfs:label "Blood Pressure Measurement" .
+:ECG rdf:type :DiagnosticTest ;
+    rdfs:label "Electrocardiogram" .
+:CRPTest rdf:type :LaboratoryTest ;
+    rdfs:label "C-Reactive Protein Test" .
+:CTScan rdf:type :ImagingTest ;
+    rdfs:label "CT Scan" ;
+    dc:source "Radiological Society of North America, 2024." .
+:BloodGlucoseTest rdf:type :LaboratoryTest ;
+    rdfs:label "Blood Glucose Test" .
+:ThyroidFunctionTest rdf:type :LaboratoryTest ;
+    rdfs:label "Thyroid Function Test" .
+:MRI rdf:type :ImagingTest ;
+    rdfs:label "Magnetic Resonance Imaging" .
+:PulmonaryFunctionTest rdf:type :DiagnosticTest ;
+    rdfs:label "Pulmonary Function Test" ;
+    dc:source "Global Initiative for Asthma (GINA) Report 2024." .
+
+:Oseltamivir rdf:type :Medication ;
+    rdfs:label "Oseltamivir" ;
+    dc:source "WHO Model List of Essential Medicines, 2023." .
+:Metformin rdf:type :Medication ;
+    rdfs:label "Metformin" ;
+    dc:source "Mayo Clinic Drug Information Portal, 2025." .
+:SalbutamolInhaler rdf:type :Medication ;
+    rdfs:label "Salbutamol Inhaler" .
+:InsulinTherapy rdf:type :Medication ;
+    rdfs:label "Insulin Therapy" .
+:Ibuprofen rdf:type :Medication ;
+    rdfs:label "Ibuprofen" .
+:ACEInhibitor rdf:type :Medication ;
+    rdfs:label "ACE Inhibitor" .
+:PhysicalTherapy rdf:type :NonPharmacologicTherapy ;
+    rdfs:label "Physical Therapy" .
+:LifestyleModification rdf:type :NonPharmacologicTherapy ;
+    rdfs:label "Lifestyle Modification" .
+:OxygenTherapy rdf:type :NonPharmacologicTherapy ;
+    rdfs:label "Oxygen Therapy" .
+:SteroidInhaler rdf:type :Medication ;
+    rdfs:label "Steroid Inhaler" .
+:AntibioticTherapy rdf:type :Medication ;
+    rdfs:label "Antibiotic Therapy" ;
+    dc:source "WHO Model List of Essential Medicines, 2023." .
+:Antidepressant rdf:type :Medication ;
+    rdfs:label "Antidepressant" ;
+    dc:source "American Psychiatric Association Guidelines, 2024." .
+:Statins rdf:type :Medication ;
+    rdfs:label "Statins" ;
+    dc:source "American Heart Association, 2024." .
+:Chemotherapy rdf:type :Treatment ;
+    rdfs:label "Chemotherapy" ;
+    dc:source "National Cancer Institute, 2025." .
+:Levothyroxine rdf:type :Medication ;
+    rdfs:label "Levothyroxine" ;
+    dc:source "American Thyroid Association Guidelines, 2024." .
+
+:Influenza rdf:type :ViralInfection , :RespiratoryDisease ;
+    :affectsOrgan :Lung ;
+    :hasTreatment :Oseltamivir , :Ibuprofen ;
+    :hasRiskFactor :AgeOver65 ;
+    :requiresTest :PCRTest ;
+    :causesSymptom :Fever , :Cough , :Headache ;
+    rdfs:label "Influenza" ;
+    rdfs:comment "A viral respiratory infection caused by influenza viruses." ;
+    dc:source "ICD-11: 1G00 Influenza; WHO, 2022." .
+
+:Pneumonia rdf:type :BacterialInfection , :RespiratoryDisease ;
+    :affectsOrgan :Lung ;
+    :hasTreatment :OxygenTherapy , :AntibioticTherapy ;
+    :hasComplication :AcuteRespiratoryDistressSyndrome ;
+    :requiresTest :ChestXray , :CRPTest ;
+    :causesSymptom :Cough , :Dyspnea , :Fever ;
+    :hasRiskFactor :Smoking , :AgeOver65 ;
+    rdfs:label "Pneumonia" ;
+    dc:source "SNOMED CT ID 233604007 — Bacterial pneumonia." .
+
+:Asthma rdf:type :ChronicDisease , :RespiratoryDisease ;
+    :affectsOrgan :Lung ;
+    :hasTreatment :SalbutamolInhaler , :SteroidInhaler , :LifestyleModification ;
+    :hasRiskFactor :Smoking , :Obesity ;
+    :causesSymptom :Dyspnea , :Cough ;
+    :requiresTest :PulmonaryFunctionTest ;
+    rdfs:label "Asthma" ;
+    dc:source "Global Initiative for Asthma (GINA) Report 2024." .
+:Type2Diabetes rdf:type :MetabolicDisease , :ChronicDisease ;
+    :affectsOrgan :Pancreas ;
+    :hasTreatment :Metformin , :InsulinTherapy , :LifestyleModification ;
+    :hasComorbidity :Hypertension , :Obesity ;
+    :hasComplication :DiabeticRetinopathy ;
+    :requiresTest :HbA1cTest , :BloodGlucoseTest ;
+    :hasRiskFactor :Obesity , :SedentaryLifestyle ;
+    :causesSymptom :Polyuria , :Polydipsia , :Fatigue ;
+    rdfs:label "Type 2 Diabetes" ;
+    dc:source "WHO. Diabetes Fact Sheet 2024." .
+:Hypertension rdf:type :CardiovascularDisease , :ChronicDisease ;
+    :affectsOrgan :BloodVessel , :Heart ;
+    :hasTreatment :ACEInhibitor , :LifestyleModification , :Statins ;
+    :hasComplication :MyocardialInfarction , :Stroke ;
+    :requiresTest :BloodPressureMeasurement ;
+    :hasRiskFactor :Obesity , :AgeOver65 , :HighCholesterol ;
+    :causesSymptom :Headache ;
+    rdfs:label "Hypertension" ;
+    dc:source "American Heart Association. 2024 Hypertension Guidelines." .
+:MyocardialInfarction rdf:type :AcuteDisease , :CardiovascularDisease ;
+    :affectsOrgan :Heart ;
+    :hasTreatment :ACEInhibitor , :OxygenTherapy , :Statins ;
+    :hasComorbidity :Hypertension ;
+    :requiresTest :ECG , :CRPTest ;
+    :causesSymptom :ChestPain , :Dyspnea ;
+    :hasRiskFactor :Smoking , :HighCholesterol ;
+    rdfs:label "Myocardial Infarction" ;
+    dc:source "SNOMED CT ID 22298006 — Myocardial infarction." .
+:RheumatoidArthritis rdf:type :InflammatoryDisease , :ChronicDisease ;
+    :affectsOrgan :Joint ;
+    :hasTreatment :Ibuprofen , :PhysicalTherapy ;
+    :causesSymptom :JointPain , :Fatigue ;
+    :requiresTest :CRPTest ;
+    :hasRiskFactor :Smoking ;
+    rdfs:label "Rheumatoid Arthritis" ;
+    dc:source "Mayo Clinic. Rheumatoid arthritis overview, 2025." .
+:COVID19 rdf:type :ViralInfection , :RespiratoryDisease ;
+    :affectsOrgan :Lung ;
+    :hasTreatment :OxygenTherapy , :SteroidInhaler ;
+    :hasComplication :AcuteRespiratoryDistressSyndrome ;
+    :requiresTest :PCRTest ;
+    :hasRiskFactor :AgeOver65 , :Obesity ;
+    :causesSymptom :Fever , :Cough , :Dyspnea , :Fatigue ;
+    rdfs:label "COVID-19" ;
+    dc:source "WHO. Coronavirus disease (COVID-19) dashboard, 2025." .
+:CommonCold rdf:type :ViralInfection , :RespiratoryDisease ;
+    :affectsOrgan :Lung ;
+    :hasTreatment :Ibuprofen ;
+    :causesSymptom :Cough , :Headache , :Nausea ;
+    :hasRiskFactor :AgeOver65 ;
+    rdfs:label "Common Cold" ;
+    dc:source "CDC. Common cold overview, 2024." .
+:Gastritis rdf:type :AcuteDisease ;
+    :affectsOrgan :Stomach ;
+    :hasTreatment :LifestyleModification ;
+    :causesSymptom :Nausea , :AbdominalPain ;
+    :hasRiskFactor :AlcoholConsumption ;
+    rdfs:label "Gastritis" ;
+    dc:source "National Institute of Diabetes and Digestive and Kidney Diseases." .
+:Depression rdf:type :NeurologicalDisease , :ChronicDisease ;
+    :affectsOrgan :Brain ;
+    :hasTreatment :Antidepressant , :LifestyleModification ;
+    :causesSymptom :Fatigue , :Sadness ;
+    :hasRiskFactor :SedentaryLifestyle ;
+    rdfs:label "Depression" ;
+    dc:source "American Psychiatric Association Guidelines, 2024." .
+:ThyroidDisorder rdf:type :MetabolicDisease , :ChronicDisease ;
+    :affectsOrgan :Thyroid ;
+    :hasTreatment :Levothyroxine ;
+    :requiresTest :ThyroidFunctionTest ;
+    :causesSymptom :Fatigue , :WeightGain ;
+    :hasRiskFactor :AgeOver65 ;
+    rdfs:label "Thyroid Disorder" ;
+    dc:source "American Thyroid Association Guidelines, 2024." .
+:LungCancer rdf:type :ChronicDisease ;
+    :affectsOrgan :Lung ;
+    :hasTreatment :Chemotherapy ;
+    :hasComplication :Pneumonia ;
+    :requiresTest :CTScan ;
+    :hasRiskFactor :Smoking ;
+    :causesSymptom :Cough , :Dyspnea ;
+    rdfs:label "Lung Cancer" ;
+    dc:source "National Cancer Institute, 2025." .
+
+:Fever rdf:type :FeverSymptom ;
+    :isSymptomOf :Influenza , :COVID19 , :Pneumonia ;
+    :hasSeverity :Mild ;
+    rdfs:label "Fever" .
+:Cough rdf:type :RespiratorySymptom ;
+    :isSymptomOf :Influenza , :COVID19 , :CommonCold , :Pneumonia , :Asthma , :LungCancer ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Cough" .
+:Dyspnea rdf:type :RespiratorySymptom ;
+    :isSymptomOf :Asthma , :Pneumonia , :COVID19 , :MyocardialInfarction , :LungCancer ;
+    :hasSeverity :Severe ;
+    rdfs:label "Dyspnea" .
+:Fatigue rdf:type :NeurologicalSymptom ;
+    :isSymptomOf :Type2Diabetes , :Influenza , :COVID19 , :RheumatoidArthritis , :Depression , :ThyroidDisorder ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Fatigue" .
+:ChestPain rdf:type :CardiovascularSymptom ;
+    :isSymptomOf :MyocardialInfarction , :Pneumonia ;
+    :hasSeverity :Severe ;
+    rdfs:label "Chest Pain" .
+:Polyuria rdf:type :Symptom ;
+    :isSymptomOf :Type2Diabetes ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Polyuria" .
+:Polydipsia rdf:type :Symptom ;
+    :isSymptomOf :Type2Diabetes ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Polydipsia" .
+:Headache rdf:type :NeurologicalSymptom ;
+    :isSymptomOf :CommonCold , :Influenza , :Hypertension ;
+    :hasSeverity :Mild ;
+    rdfs:label "Headache" .
+:Nausea rdf:type :GastrointestinalSymptom ;
+    :isSymptomOf :Gastritis , :Influenza , :CommonCold ;
+    :hasSeverity :Mild ;
+    rdfs:label "Nausea" .
+:JointPain rdf:type :PainSymptom ;
+    :isSymptomOf :RheumatoidArthritis ;
+    :hasSeverity :Severe ;
+    rdfs:label "Joint Pain" .
+:AbdominalPain rdf:type :GastrointestinalSymptom ;
+    :isSymptomOf :Gastritis ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Abdominal Pain" .
+:Sadness rdf:type :NeurologicalSymptom ;
+    :isSymptomOf :Depression ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Sadness" .
+:WeightGain rdf:type :Symptom ;
+    :isSymptomOf :ThyroidDisorder ;
+    :hasSeverity :Moderate ;
+    rdfs:label "Weight Gain" .
+
+:AcuteRespiratoryDistressSyndrome rdf:type :Complication ;
+    rdfs:label "Acute Respiratory Distress Syndrome" ;
+    dc:source "Mayo Clinic. ARDS overview, 2025." .
+:DiabeticRetinopathy rdf:type :Complication ;
+    :affectsOrgan :Eye ;
+    rdfs:label "Diabetic Retinopathy" ;
+    dc:source "American Diabetes Association, 2025." .
+:Stroke rdf:type :Complication , :NeurologicalDisease , :AcuteDisease ;
+    :affectsOrgan :Brain ;
+    :requiresTest :MRI ;
+    :hasRiskFactor :Hypertension ;
+    :causesSymptom :NeurologicalSymptom ;
+    rdfs:label "Stroke" ;
+    dc:source "American Stroke Association, 2024." .
+
+:Obesity rdf:type :Comorbidity ;
+    rdfs:label "Obesity" .
+:Hypertension rdf:type :Comorbidity ;
+    rdfs:label "Hypertension" .
+
+:Patient001 rdf:type :Patient ;
+    :hasLifestyleFactor :Smoking , :SedentaryLifestyle ;
+    :administersTreatment :SalbutamolInhaler ;
+    :hasRiskFactor :Obesity ;
+    rdfs:label "Patient 001" .
+:Patient002 rdf:type :Patient ;
+    :hasLifestyleFactor :AlcoholConsumption ;
+    :administersTreatment :LifestyleModification ;
+    :hasRiskFactor :HighCholesterol ;
+    rdfs:label "Patient 002" .
+
+
+
+:Person rdf:type owl:Class .
+:Medication rdf:type owl:Class .
+:Treatment rdf:type owl:Class .
+:Disease rdf:type owl:Class .
+:DiagnosticTest rdf:type owl:Class .
+
+
+:DrSmith :prescribes :Oseltamivir , :Metformin , :Levothyroxine .
+:NurseJones :administersTreatment :OxygenTherapy , :InsulinTherapy .
+:DrBrown :prescribes :Statins , :ACEInhibitor .
+
+:ChestXray :indicatesDisease :Pneumonia , :LungCancer .
+:PCRTest :indicatesDisease :COVID19 , :Influenza .
+:HbA1cTest :indicatesDisease :Type2Diabetes .
+:BloodPressureMeasurement :indicatesDisease :Hypertension .
+:ECG :indicatesDisease :MyocardialInfarction .
+:CRPTest :indicatesDisease :Pneumonia , :RheumatoidArthritis .
+:CTScan :indicatesDisease :LungCancer , :Stroke .
+:ThyroidFunctionTest :indicatesDisease :ThyroidDisorder .
+:MRI :indicatesDisease :Stroke .
+
+:Ibuprofen :contraindicatedFor :Gastritis .
+:ACEInhibitor :contraindicatedFor :PregnancyRelatedConditions .
+
+################################################################################
+# End of ontology
+################################################################################
+
+
+### Data properties ###
+:hasPatientID rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "has patient ID" ;
+    rdfs:comment "Unique identifier for a patient." .
+
+:hasAge rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has age" ;
+    rdfs:comment "Age of the patient." .
+
+:hasGender rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "has gender" ;
+    rdfs:comment "Gender/sex of the patient." .
+
+:hasBMI rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has BMI" ;
+    rdfs:comment "Body Mass Index of the patient." .
+
+:hasSmokingStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "has smoking status" ;
+    rdfs:comment "Smoking status as true/false." .
+
+:hasStartDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range xsd:date ;
+    rdfs:label "has start date" ;
+    rdfs:comment "Date when disease symptoms started." .
+
+:hasSeverityScore rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Symptom , :Disease ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has severity score" ;
+    rdfs:comment "Numeric severity score." .
+
+:hasDurationDays rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Symptom ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has duration in days" ;
+    rdfs:comment "Duration symptom has lasted in days." .
+
+:hasTestResult rdf:type owl:DatatypeProperty ;
+    rdfs:domain :DiagnosticTest ;
+    rdfs:range xsd:string ;
+    rdfs:label "has test result" ;
+    rdfs:comment "Qualitative test result." .
+
+:hasTestValue rdf:type owl:DatatypeProperty ;
+    rdfs:domain :DiagnosticTest ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has test value" ;
+    rdfs:comment "Numeric test value." .
+
+:hasUnit rdf:type owl:DatatypeProperty ;
+    rdfs:domain :DiagnosticTest ;
+    rdfs:range xsd:string ;
+    rdfs:label "has unit" ;
+    rdfs:comment "Unit of test value." .
+
+:hasTreatmentStartDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Treatment ;
+    rdfs:range xsd:date ;
+    rdfs:label "has treatment start date" ;
+    rdfs:comment "Date treatment started." .
+
+:hasDose rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Medication ;
+    rdfs:range xsd:string ;
+    rdfs:label "has dose" ;
+    rdfs:comment "Dosage information." .
+
+:hasDuration rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Treatment ;
+    rdfs:range xsd:string ;
+    rdfs:label "has duration" ;
+    rdfs:comment "Treatment duration." .
+
+:hasOutcome rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Treatment ;
+    rdfs:range xsd:string ;
+    rdfs:label "has outcome" ;
+    rdfs:comment "Outcome after treatment." .
+
+:hasNote rdf:type owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "has note" ;
+    rdfs:comment "Additional notes or remarks." .

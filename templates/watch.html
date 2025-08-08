@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ video.title }} - Watch{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <video class="card-img-top" controls autoplay>
+    <source src="{{ video.url }}" type="video/mp4">
+  </video>
+  <div class="card-body">
+    <h4>{{ video.title }}</h4>
+    <p class="text-muted">{{ video.genre }} | Rated {{ video.age_rating }}</p>
+    <p><strong>Publisher:</strong> {{ video.publisher }}</p>
+    <hr>
+    <h6>💬 Comments</h6>
+    {% for c in comments %}
+      <div class="mb-2 p-2 border rounded bg-light">
+        <strong>{{ c.username }}</strong> - ⭐ {{ c.rating }}
+        <div class="text-muted small">{{ c.created_at }}</div>
+        <p>{{ c.comment }}</p>
+      </div>
+    {% else %}
+      <p class="text-muted">No comments yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

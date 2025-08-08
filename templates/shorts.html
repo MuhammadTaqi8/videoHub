@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Shorts - VideoHub{% endblock %}
+{% block content %}
+<h2 class="text-center mb-4">🎥 Explore Shorts</h2>
+<div class="row">
+  {% for video in videos %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm">
+      <video class="card-img-top" controls preload="metadata">
+        <source src="{{ video.url }}" type="video/mp4">
+      </video>
+      <div class="card-body">
+        <h5 class="card-title">{{ video.title }}</h5>
+        <p class="text-muted mb-1 small">{{ video.genre }} | {{ video.publisher }}</p>
+        <p class="small">👍 {{ video.like_count }} | 💬 {{ video.comment_count }}</p>
+        <a href="{{ url_for('watch', video_id=video.id) }}" class="btn btn-sm btn-primary">Watch & Comment</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
